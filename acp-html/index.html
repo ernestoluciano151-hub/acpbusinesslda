@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ACP Business - Placas Toponímicas e Ordenamento Territorial</title>
+<meta name="description" content="ACP Business, LDA - Especialistas em placas toponímicas, sinalização urbana e consultoria em ordenamento do território." />
+<meta name="author" content="ACP Business, LDA" />
+<link rel="icon" href="favicon.png" type="image/png" />
+<meta property="og:title" content="ACP Business - Placas Toponímicas e Ordenamento Territorial" />
+<meta property="og:description" content="ACP Business, LDA - Especialistas em placas toponímicas, sinalização urbana e consultoria em ordenamento do território." />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="assets/acp-logo.png" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<!-- Tailwind via CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- Lucide icons -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<!-- Swiper for carousels -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          background: 'hsl(190 25% 8%)',
+          foreground: 'hsl(50 20% 90%)',
+          card: 'hsl(190 20% 11%)',
+          'card-foreground': 'hsl(50 20% 90%)',
+          primary: 'hsl(55 75% 50%)',
+          'primary-foreground': 'hsl(190 30% 8%)',
+          secondary: 'hsl(190 20% 14%)',
+          'secondary-foreground': 'hsl(50 15% 85%)',
+          muted: 'hsl(190 15% 16%)',
+          'muted-foreground': 'hsl(180 10% 55%)',
+          accent: 'hsl(55 80% 50%)',
+          'accent-foreground': 'hsl(190 30% 8%)',
+          border: 'hsl(190 15% 18%)',
+        },
+        fontFamily: {
+          display: ['"Playfair Display"', 'serif'],
+          body: ['Inter', 'sans-serif'],
+        },
+      }
+    }
+  }
+</script>
+
+<style>
+  body { font-family: 'Inter', sans-serif; background: hsl(190 25% 8%); color: hsl(50 20% 90%); }
+  h1,h2,h3,h4,h5,h6 { font-family: 'Playfair Display', serif; }
+  .gold-gradient { background: linear-gradient(135deg, hsl(55 80% 50%) 0%, hsl(60 85% 55%) 100%); }
+  .text-gradient-gold {
+    background: linear-gradient(135deg, hsl(55 80% 50%) 0%, hsl(60 85% 55%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  @keyframes fadeInUp { from { opacity:0; transform: translateY(20px);} to{opacity:1; transform:translateY(0);} }
+  .animate-fade-in-up { animation: fadeInUp 0.8s ease-out forwards; }
+  .swiper-button-next, .swiper-button-prev { color: hsl(55 75% 50%); }
+  .swiper-pagination-bullet-active { background: hsl(55 75% 50%); }
+</style>
+</head>
+<body class="min-h-screen">
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-black/10">
+  <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#inicio" class="flex items-center">
+      <img src="assets/acp-logo.png" alt="ACP Business" class="h-12 w-auto bg-white rounded p-1" />
+    </a>
+    <ul class="hidden md:flex items-center gap-8">
+      <li><a href="#inicio" class="font-body text-sm font-medium text-black/70 hover:text-primary transition-colors">Início</a></li>
+      <li><a href="#servicos" class="font-body text-sm font-medium text-black/70 hover:text-primary transition-colors">Serviços</a></li>
+      <li><a href="#sobre" class="font-body text-sm font-medium text-black/70 hover:text-primary transition-colors">Sobre</a></li>
+      <li><a href="#contacto" class="font-body text-sm font-medium text-black/70 hover:text-primary transition-colors">Contacto</a></li>
+      <li>
+        <a href="https://wa.me/244940553335?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20os%20seus%20servi%C3%A7os.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5b] text-white font-body text-sm font-semibold px-5 py-2.5 rounded-full inline-flex items-center gap-2">
+          Pedir Orçamento <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </li>
+    </ul>
+    <button id="mobileToggle" class="md:hidden text-black"><i data-lucide="menu" class="w-6 h-6"></i></button>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-black/10 px-6 py-4">
+    <ul class="flex flex-col gap-4">
+      <li><a href="#inicio" class="font-body text-black/70">Início</a></li>
+      <li><a href="#servicos" class="font-body text-black/70">Serviços</a></li>
+      <li><a href="#sobre" class="font-body text-black/70">Sobre</a></li>
+      <li><a href="#contacto" class="font-body text-black/70">Contacto</a></li>
+      <li><a href="https://wa.me/244940553335" target="_blank" class="inline-flex items-center gap-2 bg-[#25D366] text-white font-body text-sm font-semibold px-5 py-2.5 rounded-full">Pedir Orçamento</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="inicio" class="relative min-h-screen flex items-end overflow-hidden">
+  <div class="absolute inset-0 bg-cover bg-center scale-105" style="background-image:url('assets/hero-bg.jpg')"></div>
+  <div class="absolute inset-0" style="background: linear-gradient(to top, hsl(190 25% 4% / 0.95), hsl(185 20% 8% / 0.78), hsl(190 15% 12% / 0.5));"></div>
+  <div class="relative z-10 container mx-auto px-6 pb-20 pt-32">
+    <div class="max-w-3xl">
+      <h1 class="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[0.95] mb-10 animate-fade-in-up" style="text-shadow:0 2px 8px rgba(0,0,0,0.6)">
+        NOSSOS<br><span class="text-gradient-gold">SERVIÇOS</span>
+      </h1>
+      <div class="mb-8 animate-fade-in-up" style="animation-delay:0.15s">
+        <ul class="space-y-1">
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Consultoria em Toponímia</li>
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Consultoria em Ordenamento de Território</li>
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Formação na Área de Toponímia</li>
+        </ul>
+      </div>
+      <div class="mb-12 animate-fade-in-up" style="animation-delay:0.3s">
+        <p class="font-display text-lg md:text-xl font-bold text-accent uppercase tracking-wide mb-2">Fabricação e Afixação:</p>
+        <ul class="space-y-1">
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Placas Toponímicas</li>
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Placas de Limitações Territoriais</li>
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Placas de Sinalização de Estrada</li>
+          <li class="font-body text-sm md:text-base uppercase tracking-widest text-white/90">Placas de Informações</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO + CTA -->
+<section class="py-16 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-10 rounded-lg overflow-hidden shadow-xl">
+        <vturb-smartplayer id="vid-69afcc9f6e1bd68075b4744a" style="display:block;margin:0 auto;width:100%;"></vturb-smartplayer>
+      </div>
+      <div id="ctaWrap" class="flex justify-center opacity-0 translate-y-4 pointer-events-none transition-all duration-700">
+        <a href="https://wa.me/244940553335?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20os%20seus%20servi%C3%A7os.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#1ebe5b] text-white font-body font-semibold px-8 py-4 rounded-full text-lg inline-flex items-center justify-center gap-2 shadow-lg">
+          Pedir Orçamento <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCRIPT DO VIDEO VTURB -->
+<script async src="https://scripts.converteai.net/3bc96b23-cdc7-40f5-9939-d1cff052c96e/players/69afcc9f6e1bd68075b4744a/v4/player.js"></script>
+<script>
+  // Mostrar CTA após 105 segundos (1:45)
+  setTimeout(function(){
+    var el = document.getElementById('ctaWrap');
+    if(el){ el.classList.remove('opacity-0','translate-y-4','pointer-events-none'); el.classList.add('opacity-100','translate-y-0'); }
+  }, 105000);
+</script>
+
+<!-- SERVIÇOS -->
+<section id="servicos" class="py-24 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="font-body text-sm font-semibold tracking-[0.2em] uppercase text-primary mb-3">O Que Fazemos</p>
+      <h2 class="font-display text-3xl md:text-5xl font-bold text-foreground">Nossos Serviços</h2>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="servicesGrid"></div>
+  </div>
+</section>
+
+<!-- PORTFOLIO CAROUSEL -->
+<section id="portfolio" class="py-20 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="font-body text-xs uppercase tracking-[0.3em] text-primary mb-3 block">Prova Social</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">Nossos <span class="text-primary">Projectos</span></h2>
+      <p class="font-body text-muted-foreground max-w-2xl mx-auto">Trabalhos realizados em diversos municípios de Angola.</p>
+    </div>
+    <div class="swiper portfolioSwiper max-w-6xl mx-auto pb-12">
+      <div class="swiper-wrapper" id="portfolioWrap"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLACAS TOPONÍMICAS -->
+<section class="py-20" style="background: hsl(190 15% 16% / 0.3)">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="font-body text-sm font-semibold tracking-widest uppercase text-primary">Projecto</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mt-3">Proposta de Locais para Afixação das Placas Toponímicas</h2>
+      <div class="w-20 h-1 gold-gradient mx-auto mt-4 rounded-full"></div>
+      <p class="font-body text-muted-foreground mt-5 max-w-2xl mx-auto text-lg">Mapeamento estratégico para a instalação de placas toponímicas, garantindo a identificação clara de ruas, avenidas e blocos da região.</p>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-12">
+      <div class="bg-card rounded-xl p-5 text-center border border-border"><p class="font-display text-3xl font-bold text-foreground">10</p><p class="text-sm text-muted-foreground">Placas de Alvenaria</p></div>
+      <div class="bg-card rounded-xl p-5 text-center border border-border"><p class="font-display text-3xl font-bold text-foreground">6</p><p class="text-sm text-muted-foreground">Placas Metálicas</p></div>
+      <div class="bg-card rounded-xl p-5 text-center border border-border"><p class="font-display text-3xl font-bold text-foreground">26</p><p class="text-sm text-muted-foreground">Blocos Identificados</p></div>
+      <div class="bg-card rounded-xl p-5 text-center border border-border"><p class="font-display text-3xl font-bold text-foreground">15+</p><p class="text-sm text-muted-foreground">Vias Mapeadas</p></div>
+    </div>
+    <div class="max-w-5xl mx-auto">
+      <div class="rounded-xl overflow-hidden shadow-2xl border border-border">
+        <img src="assets/placas-toponimicas.jpeg" alt="Mapa de placas toponímicas" class="w-full h-auto" loading="lazy" />
+      </div>
+      <p class="text-xs text-muted-foreground text-center mt-3">Escala: 0 – 2.000 metros</p>
+    </div>
+  </div>
+</section>
+
+<!-- SINALIZAÇÃO CAROUSEL -->
+<section class="py-20 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-14">
+      <span class="font-body text-sm font-semibold tracking-widest uppercase text-primary">Sinalização</span>
+      <h2 class="font-display text-3xl md:text-4xl font-bold text-foreground mt-3">Afixação de Placas de Sinalização Rodoviária</h2>
+      <div class="w-20 h-1 gold-gradient mx-auto mt-4 rounded-full"></div>
+      <p class="font-body text-muted-foreground mt-5 max-w-2xl mx-auto text-lg">Processo de instalação e afixação de sinalização vertical de estrada.</p>
+    </div>
+    <div class="swiper sinSwiper max-w-6xl mx-auto pb-12">
+      <div class="swiper-wrapper" id="sinWrap"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPA CAROUSEL -->
+<section id="equipa" class="py-24" style="background: hsl(190 15% 16% / 0.3)">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-6">
+      <span class="font-body text-xs uppercase tracking-[0.3em] text-primary mb-3 block">Nossa Equipa</span>
+      <h2 class="font-display text-4xl md:text-5xl font-bold text-foreground mb-4">Prontos para <span class="text-primary">Servir</span></h2>
+      <p class="font-body text-muted-foreground max-w-2xl mx-auto">Equipa dedicada, em prontidão 24/7 em todo o território nacional.</p>
+    </div>
+    <div class="flex flex-wrap justify-center gap-4 mb-14">
+      <div class="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium"><i data-lucide="clock" class="w-4 h-4"></i>Suporte 24/7</div>
+      <div class="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-medium"><i data-lucide="map-pin" class="w-4 h-4"></i>Todo o Território Nacional</div>
+    </div>
+    <div class="swiper teamSwiper max-w-6xl mx-auto pb-12">
+      <div class="swiper-wrapper" id="teamWrap"></div>
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="py-24 bg-secondary">
+  <div class="container mx-auto px-6">
+    <div class="grid lg:grid-cols-2 gap-16 items-center">
+      <div>
+        <p class="font-body text-sm font-semibold tracking-[0.2em] uppercase text-primary mb-3">Quem Somos</p>
+        <h2 class="font-display text-3xl md:text-5xl font-bold text-foreground mb-6">Excelência em <span class="text-gradient-gold">Sinalização Urbana</span></h2>
+        <p class="font-body text-muted-foreground text-lg leading-relaxed mb-8">Somos uma empresa de referência na instalação de placas toponímicas e consultoria em ordenamento do território.</p>
+        <ul class="space-y-4" id="aboutList"></ul>
+      </div>
+      <div class="rounded-lg overflow-hidden shadow-lg">
+        <img src="assets/about-team.png" alt="Equipa ACP Business" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="py-24 bg-background">
+  <div class="container mx-auto px-6">
+    <div class="text-center mb-16">
+      <p class="font-body text-sm font-semibold tracking-[0.2em] uppercase text-primary mb-3">Contacte-nos</p>
+      <h2 class="font-display text-3xl md:text-5xl font-bold text-foreground">Vamos Trabalhar Juntos</h2>
+    </div>
+    <div class="max-w-2xl mx-auto text-center space-y-8">
+      <p class="font-body text-muted-foreground text-lg">Entre em contacto connosco para um orçamento personalizado.</p>
+      <div class="grid sm:grid-cols-3 gap-6">
+        <a href="tel:+244940553335" class="flex flex-col items-center gap-3 group">
+          <div class="w-12 h-12 rounded-md gold-gradient flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5 text-accent-foreground"></i></div>
+          <div class="text-center"><p class="text-sm text-muted-foreground">Telefone</p><p class="font-semibold text-foreground text-sm">+244 940 553 335</p></div>
+        </a>
+        <a href="mailto:geral@acpbusinesslda.com" class="flex flex-col items-center gap-3 group">
+          <div class="w-12 h-12 rounded-md gold-gradient flex items-center justify-center"><i data-lucide="mail" class="w-5 h-5 text-accent-foreground"></i></div>
+          <div class="text-center"><p class="text-sm text-muted-foreground">Email</p><p class="font-semibold text-foreground text-sm">geral@acpbusinesslda.com</p></div>
+        </a>
+        <a href="https://maps.app.goo.gl/DsLghBFqJSEfEKKD7?g_st=ic" target="_blank" class="flex flex-col items-center gap-3 group">
+          <div class="w-12 h-12 rounded-md gold-gradient flex items-center justify-center"><i data-lucide="map-pin" class="w-5 h-5 text-accent-foreground"></i></div>
+          <div class="text-center"><p class="text-sm text-muted-foreground">Morada</p><p class="font-semibold text-foreground text-sm">Combatentes, Av Comdte Valódia</p></div>
+        </a>
+      </div>
+      <a href="https://wa.me/244940553335?text=Ol%C3%A1%2C%20gostaria%20de%20pedir%20um%20or%C3%A7amento%20para%20os%20seus%20servi%C3%A7os.%20Podem%20me%20ajudar%3F" target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe5b] text-white font-semibold py-4 px-8 rounded-full text-lg shadow-lg">
+        <i data-lucide="message-circle" class="w-6 h-6"></i> Pedir Orçamento no WhatsApp
+      </a>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <a href="https://www.facebook.com/share/1SHagzKJVc/?mibextid=wwXIfr" target="_blank" class="w-11 h-11 rounded-md gold-gradient flex items-center justify-center" aria-label="Facebook"><i data-lucide="facebook" class="w-5 h-5 text-accent-foreground"></i></a>
+        <a href="https://www.instagram.com/acpbusinesslda" target="_blank" class="w-11 h-11 rounded-md gold-gradient flex items-center justify-center" aria-label="Instagram"><i data-lucide="instagram" class="w-5 h-5 text-accent-foreground"></i></a>
+        <a href="https://maps.app.goo.gl/DsLghBFqJSEfEKKD7?g_st=ic" target="_blank" class="w-11 h-11 rounded-md gold-gradient flex items-center justify-center" aria-label="Maps"><i data-lucide="map-pinned" class="w-5 h-5 text-accent-foreground"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-secondary py-12 border-t border-border">
+  <div class="container mx-auto px-6">
+    <div class="flex items-center justify-between mb-8">
+      <img src="assets/acp-logo-footer.jpeg" alt="ACP Business" class="h-16 w-auto rounded" />
+      <div class="flex items-center gap-3">
+        <a href="https://www.facebook.com/share/1SHagzKJVc/?mibextid=wwXIfr" target="_blank" class="w-11 h-11 rounded-md gold-gradient flex items-center justify-center"><i data-lucide="facebook" class="w-5 h-5 text-accent-foreground"></i></a>
+        <a href="https://www.instagram.com/acpbusinesslda" target="_blank" class="w-11 h-11 rounded-md gold-gradient flex items-center justify-center"><i data-lucide="instagram" class="w-5 h-5 text-accent-foreground"></i></a>
+        <a href="https://maps.app.goo.gl/DsLghBFqJSEfEKKD7?g_st=ic" target="_blank" class="w-11 h-11 rounded-md gold-gradient flex items-center justify-center"><i data-lucide="map-pinned" class="w-5 h-5 text-accent-foreground"></i></a>
+      </div>
+    </div>
+    <div class="border-t border-border mb-6"></div>
+    <div class="text-center space-y-2">
+      <p class="text-base text-muted-foreground">Organização urbana com rigor, inovação e identidade.</p>
+      <p class="text-sm text-muted-foreground">© 2025 ACP Business, LDA. Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Data
+const services = [
+  { icon:'map-pin', title:'Placas Toponímicas', desc:'Fabrico e instalação de placas toponímicas em conformidade com normas municipais.' },
+  { icon:'compass', title:'Ordenamento Territorial', desc:'Consultoria especializada em planos de ordenamento e zonamento.' },
+  { icon:'file-text', title:'Projetos de Sinalização', desc:'Projetos completos de sinalização urbana, desde levantamento até implementação.' },
+  { icon:'building-2', title:'Consultoria Municipal', desc:'Apoio técnico a câmaras e juntas de freguesia na gestão toponímica.' },
+];
+document.getElementById('servicesGrid').innerHTML = services.map(s=>`
+  <div class="group bg-card rounded-lg p-8 border border-border hover:border-accent/50 transition-all duration-300">
+    <div class="w-14 h-14 rounded-md gold-gradient flex items-center justify-center mb-6"><i data-lucide="${s.icon}" class="w-7 h-7 text-accent-foreground"></i></div>
+    <h3 class="font-display text-xl font-semibold mb-3">${s.title}</h3>
+    <p class="text-muted-foreground leading-relaxed">${s.desc}</p>
+  </div>`).join('');
+
+const portfolio = [
+  ['portfolio-1.jpeg','Sinalização — Município da Ingombota'],
+  ['portfolio-2.png','Instalação de sinal direcional'],
+  ['portfolio-3.png','Sinalização noturna — Ingombota'],
+  ['portfolio-4.png','Placa institucional — Polícia'],
+  ['portfolio-5.png','Sinalização — Município do Sambizanga'],
+  ['portfolio-6.jpeg','Centro de Saúde da Ilha'],
+  ['portfolio-7.jpeg','Sinalização rodoviária — Ilha de Luanda'],
+  ['portfolio-8.jpeg','Sinalização — Município do Cazenga'],
+  ['portfolio-9.jpeg','Instalação de placa toponímica'],
+  ['portfolio-10.jpeg','Sinalização — Município do Dande'],
+];
+document.getElementById('portfolioWrap').innerHTML = portfolio.map(([s,c])=>`
+  <div class="swiper-slide"><div class="relative overflow-hidden rounded-lg aspect-[4/3]"><img src="assets/${s}" alt="${c}" class="w-full h-full object-cover" loading="lazy"/><div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition flex items-end p-4"><p class="text-white text-sm">${c}</p></div></div></div>`).join('');
+
+const sin = [];
+for(let i=1;i<=13;i++) sin.push([`sinalizacao-${i}.jpeg`,`Sinalização rodoviária ${i}`]);
+document.getElementById('sinWrap').innerHTML = sin.map(([s,c])=>`
+  <div class="swiper-slide"><div class="relative overflow-hidden rounded-xl border border-border aspect-[3/4]"><img src="assets/${s}" alt="${c}" class="w-full h-full object-cover" loading="lazy"/></div></div>`).join('');
+
+const team = [
+  ['team-1.png','Instalação de placa toponímica'],
+  ['team-2.png','Equipa em preparação de obra'],
+  ['team-3.png','Trabalho de escavação e fundação'],
+  ['team-4.png','Manutenção de sinalização urbana'],
+  ['team-5.png','Instalação de postes'],
+  ['team-6.png','Trabalho noturno — dedicação 24/7'],
+  ['team-7.png','Manutenção de placa — Av. Murtala Mohamed'],
+  ['team-8.jpeg','Equipa em trabalho noturno'],
+  ['team-9.jpeg','Coordenação no terreno'],
+  ['team-10.jpeg','Sinalização de estacionamento'],
+];
+document.getElementById('teamWrap').innerHTML = team.map(([s,c])=>`
+  <div class="swiper-slide"><div class="relative overflow-hidden rounded-lg aspect-[3/4]"><img src="assets/${s}" alt="${c}" class="w-full h-full object-cover" loading="lazy"/><div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent opacity-0 hover:opacity-100 transition flex items-end p-4"><p class="text-white text-sm">${c}</p></div></div></div>`).join('');
+
+const highlights = [
+  'Conformidade com normas nacionais e europeias',
+  'Equipa multidisciplinar de engenheiros e urbanistas',
+  'Compromisso com qualidade e segurança rodoviária',
+  'Parceria de confiança com municípios e entidades públicas',
+];
+document.getElementById('aboutList').innerHTML = highlights.map(h=>`
+  <li class="flex items-center gap-3"><i data-lucide="check-circle" class="w-5 h-5 text-primary flex-shrink-0"></i><span class="text-foreground/80">${h}</span></li>`).join('');
+
+// Init lucide and swipers
+lucide.createIcons();
+const swiperOpts = (delay)=>({ loop:true, autoplay:{delay,disableOnInteraction:false}, pagination:{el:'.swiper-pagination',clickable:true}, navigation:{nextEl:'.swiper-button-next',prevEl:'.swiper-button-prev'}, breakpoints:{640:{slidesPerView:2,spaceBetween:16},1024:{slidesPerView:3,spaceBetween:24}}, slidesPerView:1, spaceBetween:16 });
+new Swiper('.portfolioSwiper', swiperOpts(3500));
+new Swiper('.sinSwiper', swiperOpts(3000));
+new Swiper('.teamSwiper', swiperOpts(4000));
+
+// Mobile menu
+document.getElementById('mobileToggle').addEventListener('click', ()=>{
+  document.getElementById('mobileMenu').classList.toggle('hidden');
+});
+</script>
+</body>
+</html>
